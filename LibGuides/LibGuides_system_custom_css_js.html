@@ -199,10 +199,11 @@ $(document).ready(function(){
         }
     });
 
+    /*
     $("nav#side-nav ul.nav-tabs li.dropdown:not(.has-active-child)").hover(function(){
-        console.log("side-nav dropdown menu hover")
+        // console.log("side-nav dropdown menu hover")
         $this = $(this);
-        /* only trigger once delay has been reached. */
+        // only trigger once delay has been reached.
         $this.addClass("expanded");
         setTimeoutConst = setTimeout(function(){
             $this.children("ul.wrapper-subitems").slideDown(250);
@@ -215,7 +216,9 @@ $(document).ready(function(){
         // $this.find(".dropdown-wrapper .caret").removeClass("caret-up");
         $this.removeClass("expanded");
     });
+    */
 
+    /*
     $("nav#side-nav ul.nav-tabs li.dropdown:not(.has-active-child) a.s-lg-tab-drop").focus(function(){
         $this = $(this).closest("li.dropdown");
         // leave dropdown visible once focus event has been triggered
@@ -224,6 +227,7 @@ $(document).ready(function(){
         // $this.find(".dropdown-wrapper .caret").addClass("caret-up");
         $this.addClass("expanded");
     });
+    */
 
     //
     // add class name to link list parent containers
