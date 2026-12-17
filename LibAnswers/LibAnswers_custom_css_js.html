@@ -1,5 +1,4 @@
 <!--link rel="stylesheet" href="//library.bc.edu/css/style_clean.css"/-->
-
 <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i"/>
 <link rel="stylesheet" type="text/css" href="https://library.bc.edu/bs5/wip/static/css/libguides.css">
 
@@ -23,131 +22,30 @@ button.navbar-toggler {margin: .5rem;}
 
 .navbar-nav.s-la-navbrowse li a {padding: .5rem;}
 
-/*
-body {
-    background: #fff 0% 0%;
-    font-family: 'Open Sans', Arial, sans-serif;
-    color: #000;
-    font-size: 15px;
-    padding: 0;
-    line-height: 1.75;
-}
-a, a:visited, .ui-widget-content a, .ui-widget-content a:visited {
-    color:#337ab7;
-    font-weight: normal;
-}
-
-p {font-weight:inherit;}
-h1, h2, h3, h4, h5, h6 {
-    font-weight: normal;
-    text-transform:none;
-    color:#000;
-}
-h4, h5, h6 {font-weight: 600;}
-.homepagerefresh #lib-footer h4 a {font-weight:700;}
-
-.homepagerefresh #lib-footer h4.orgname {margin:0 0 10px 0!important;}
-.homepagerefresh #lib-footer h4 {margin:0 0 5px!important;}
-
-.homepagerefresh .col-md-12:first-of-type, 
-.homepagerefresh .col-md-3:first-of-type,
-.homepagerefresh .col-md-4:first-of-type,
-.homepagerefresh .col-md-6:first-of-type {padding-left: 15px;}
-
-.homepagerefresh .col-md-12:last-of-type,
-.homepagerefresh .col-md-3:last-of-type,
-.homepagerefresh .col-md-4:last-of-type,
-.homepagerefresh .col-md-6:last-of-type {padding-right:15px;}
-
-#block_search .input-group-addon, .input-group-btn {width:1%;}
-#s-la-browsebar-collapse .navbar-nav {margin:8px 10px;}
-.navbar-default .navbar-nav > li > a {color:#337ab7;}
-
-#socialmedia {margin:inherit;}
-.quick-links a {font-weight:inherit;}
-
-.homepagerefresh .bottom_row {background-color:#fff;}
-.more a {
-    background: inherit;
-    display: inline;
-    padding: 0;
-    width: auto;
-    border-bottom: none;
-}
-
-
-td, th {padding:0;}
-table, th, td {border:none;}
-td {vertical-align: middle;}
-
-.highlight-box-blue {
-    padding: 10px 0 20px 20px;
-    border: 1px solid #e7e7e7;
-    background-color: aliceblue;
-    border-radius: 4px;
-    -moz-border-radius: 4px;
-    margin-bottom: 10px;
-}
-.breadcrumb {
-    background-image: none;
-}
-#s-la-bc {margin-top:60px;}
-
-#s-la-public-footer {
-    padding: 0;
-    border: 0;
-    background-color: #fff;
-    background-image: none;
-}
-#s-la-footer-brand {display:none;}
-#s-la-footer-admin-links {
-    text-align: right;
-    width: 100%;
-    padding-top: 5em;
-}
-
-#s-la-public-banner {display: none;}
-
-.col-md-12:last-of-type, .col-md-3:last-of-type, .col-md-4:last-of-type, .col-md-6:last-of-type {
-    padding-right: 15px;
-    padding-left: 15px;
-}
-.row {
-    margin-right: -15px;
-    margin-left: -15px;
-}
-footer {
-    margin-top: 1em;
-}
-
-
-a:not(.btn,.collapsible-toggle,.accordion-toggle) {text-decoration: none;}
-*/
 /* make sure hidden fields are not displayed on homepage form */
 fieldset#s-la-askform-section-1932 {display:none;}
-
 </style>
 
 <script>
     $(document).ready(function(){
-        /*                    */
-        /* UPDATE BREADCRUMBS */
-        /*                    */
+        //
+        // Update breadcrumbs for reserve page
+        //
         //if(window.location.pathname.indexOf('/reserve/') == 0){
         //    $("ol.breadcrumb li:nth-child(2)").hide();
         //}
 
-        /*                   */
-        /* RENAME LOGIN LINK */
-        /*                   */
+        //
+        // Rename login link
+        //
         var logintext = $("#s-la-footer-login-link a").text();
         if (logintext && logintext.length && logintext === "Login to LibApps") {
             $("#s-la-footer-login-link a").text("Staff login");
         }
 
-        /*                                          */
-        /* CONVERT SIDE NAV INTO DROPDOWN ON MOBILE */
-        /*                                          */
+        //
+        // Convert side navigation into a dropdown on mobile devices
+        //
         var myNavID = "nav";
         /* For each nav menu, create a corresponding drop down menu */
         $("nav.drop-down").each(function(){
@@ -155,25 +53,36 @@ fieldset#s-la-askform-section-1932 {display:none;}
                 myNavID = "nav#" + $(this).attr("id");
             }
 
-            //console.log("navID " + myNavID);
+            // Check if nested ul.nav-tabs has exists and has any children
+            if ($(this).find("ul.nav-tabs").length == 0 || $(this).find("ul.nav-tabs li").length == 0) {
+                // Remove the mobile dropdown if no nav-tabs exist
+                $(this).find(".nav-mobile").remove();
+                // Remove the mobile dropdown label if no nav-tabs exist
+                $(this).find("label[for='guide-nav-mobile']").remove();
+                // Add d-none to parent container to hide the entire side nav
+                $(this).parent("#s-lg-guide-tabs").addClass('d-none');
+                // Add w-100 to the uncle container to make it full width
+                $(this).parent("#s-lg-guide-tabs").siblings("#content-refresh").addClass('w-100');
+                return;
+            }
 
             sel = $(this).find(".nav-mobile");
 
             if (sel.length == 0){
-                /* Create the dropdown base */
-                $("<select class='nav-mobile' />").appendTo(myNavID);
+                // Create the dropdown base
+                $("<div class='container'><select class='nav-mobile' /></div>").appendTo(myNavID);
                 sel = $(this).find(".nav-mobile");
             }
 
-            /* Create default option "Go to..." */
+            // Create default option "Go to..."
             $("<option />", {
                 "selected": "selected",
                 "value"   : "",
                 "text"    : "Go to..."
             }).appendTo(sel);
 
-            /* Populate dropdown with menu items */
-            $(myNavID + " a").each(function() {
+            // Populate dropdown with menu items
+            $("#s-lg-guide-tabs " + myNavID + " a:not(.dropdown-toggle)").each(function() {
                 var el = $(this);
                 var myText = el.text();
                 if ($(el).parents(".s-lg-subtab-ul").length > 0) {
@@ -185,8 +94,8 @@ fieldset#s-la-askform-section-1932 {display:none;}
                 }).appendTo(sel);
             });
 
-            /* To make dropdown actually work
-            // To make more unobtrusive: http://css-tricks.com/4064-unobtrusive-page-changer/ */
+            // To make dropdown actually work
+            // To make more unobtrusive: http://css-tricks.com/4064-unobtrusive-page-changer/
             $(sel).change(function() {
                 window.location = $(this).find("option:selected").val();
             });
