@@ -13,10 +13,10 @@ The template files with the ***LibGuides_system_*** prefix are system-wide.
 There are a few common templates such as [header](/LibGuides/LibGuides_system_header.html) and [footer](/LibGuides/LibGuides_system_footer.html) code that are referenced throughout many of the templates.
 
 Other system-level templates are included:
-* [A-Z](/LibGuides/LibGuides_template_az.html)
-* [Profile](/LibGuides/LibGuides_template_profile.html)
-* [Search](/LibGuides/LibGuides_template_search.html)
-* [Subject](/LibGuides/LibGuides_template_subject.html)
+* [A-Z](/LibGuides/LibGuides_system_template_az.html)
+* [Profile](/LibGuides/LibGuides_system_template_profile.html)
+* [Search](/LibGuides/LibGuides_system_template_search.html)
+* [Subject](/LibGuides/LibGuides_system_template_subject.html)
 
 ### LibGuides Group templates
 
@@ -25,6 +25,6 @@ Often times these groups will reuse the common header and footer templates. Cust
 
 ### Static files
 
-The static css, js and image files linked within these templates can be located in the [BC-libraries-site repository](https://github.com/BCLibraries/bc-libraries-site/tree/master/themes/bc/static).
+The static css, js and image files linked within these templates can be located in the [BC-libraries-site-hugo repository](https://github.com/BCLibraries/bc-libraries--hugo/tree/master/themes/bc/static).
 
 Please don't hotlink to our static files but rather host them on your own server.
